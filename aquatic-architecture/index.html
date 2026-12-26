@@ -10,95 +10,84 @@
   <link rel="stylesheet" href="css/components.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <style>
-    /* Additional high-end styles inspired by Che IT Group */
-    .hero-media {
-      position: relative;
-      height: 70vh;
-      border-radius: 12px;
-      overflow: hidden;
-      margin-top: 2rem;
-      border: 1px solid rgba(255,255,255,0.1);
-      background: linear-gradient(135deg, #0d233a 0%, #05101d 100%);
+    /* Interactive Tabs */
+    .tab-list {
+      display: flex;
+      gap: 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 2.5rem;
+      overflow-x: auto;
     }
-    .hero-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transform: scale(1.05);
-      transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .hero-media:hover img {
-      transform: scale(1);
-    }
-    .floating-badge {
-      position: absolute;
-      bottom: 2rem;
-      right: 2rem;
-      background: rgba(10, 25, 47, 0.9);
-      backdrop-filter: blur(12px);
-      padding: 1.5rem 2rem;
-      border-radius: 8px;
-      border: 1px solid rgba(255,255,255,0.15);
-      max-width: 320px;
-    }
-    .marquee-container {
-      overflow: hidden;
-      white-space: nowrap;
-      position: relative;
-      padding: 2rem 0;
-      background: rgba(255,255,255,0.01);
-      border-top: 1px solid rgba(255,255,255,0.05);
-      border-bottom: 1px solid rgba(255,255,255,0.05);
-    }
-    .marquee-track {
-      display: inline-block;
-      animation: marquee 30s linear infinite;
-    }
-    .marquee-item {
-      display: inline-block;
+    .tab-btn {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 1.1rem;
       font-family: var(--font-display);
-      font-size: 2rem;
-      padding: 0 3rem;
-      color: rgba(255,255,255,0.4);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-    }
-    @keyframes marquee {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-    .portfolio-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 3rem;
-    }
-    @media (max-width: 900px) {
-      .portfolio-grid { grid-template-columns: 1fr; }
-    }
-    .project-card {
-      position: relative;
-      border-radius: 12px;
-      overflow: hidden;
-      background: #112240;
-      border: 1px solid rgba(255,255,255,0.08);
+      padding: 0.8rem 1.5rem;
       cursor: pointer;
+      position: relative;
+      transition: color 0.3s ease;
     }
-    .project-image {
-      height: 450px;
-      background-size: cover;
-      background-position: center;
-      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    .tab-btn.active {
+      color: var(--color-alabaster);
     }
-    .project-card:hover .project-image {
-      transform: scale(1.03);
-    }
-    .project-overlay {
+    .tab-btn.active::after {
+      content: '';
       position: absolute;
-      bottom: 0;
+      bottom: -1px;
       left: 0;
       right: 0;
-      padding: 2.5rem;
-      background: linear-gradient(to top, rgba(10,25,47,0.95) 0%, rgba(10,25,47,0.6) 60%, transparent 100%);
+      height: 2px;
+      background: var(--color-accent);
+    }
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+
+    /* FAQ Accordion */
+    .faq-item {
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 1.5rem 0;
+    }
+    .faq-question {
+      font-size: 1.25rem;
+      font-family: var(--font-display);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.4s ease;
+      color: #94a3b8;
+      line-height: 1.7;
+    }
+    .faq-item.open .faq-answer {
+      max-height: 300px;
+      padding-top: 1rem;
+    }
+
+    /* Testimonials Chat-Style */
+    .chat-card {
+      background: #0d1e36;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .chat-bubble {
+      background: rgba(255,255,255,0.05);
+      border-radius: 8px;
+      padding: 0.8rem 1.2rem;
+      margin-top: 0.8rem;
+      font-size: 0.95rem;
+      color: #cbd5e1;
     }
   </style>
 </head>
@@ -131,100 +120,105 @@
           <a href="pages/projects.html" class="btn btn-outline">Explore Portfolio</a>
         </div>
 
-        <div class="hero-media">
+        <div class="hero-media" style="position: relative; height: 60vh; border-radius: 12px; overflow: hidden; margin-top: 3rem; border: 1px solid rgba(255,255,255,0.1);">
           <div style="width: 100%; height: 100%; background: url('https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat; opacity: 0.85;"></div>
-          <div class="floating-badge">
-            <span style="font-size: 0.8rem; color: var(--color-accent); text-transform: uppercase; letter-spacing: 0.1em; display: block; margin-bottom: 0.5rem;">Featured Estate</span>
-            <h4 style="font-size: 1.1rem; margin-bottom: 0.5rem;">The Obsidian Infinity Pool</h4>
-            <p style="font-size: 0.9rem; color: #8892b0;">Lake Como, Italy — Zero-edge basalt installation.</p>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- Marquee Banner -->
-    <div class="marquee-container">
-      <div class="marquee-track">
-        <span class="marquee-item">Custom Infinity Pools</span>
-        <span class="marquee-item">—</span>
-        <span class="marquee-item">Architectural Hydraulics</span>
-        <span class="marquee-item">—</span>
-        <span class="marquee-item">Natural Stone Integration</span>
-        <span class="marquee-item">—</span>
-        <span class="marquee-item">Submerged Acoustic Audio</span>
-        <span class="marquee-item">—</span>
-        <span class="marquee-item">Custom Infinity Pools</span>
-        <span class="marquee-item">—</span>
-        <span class="marquee-item">Architectural Hydraulics</span>
-        <span class="marquee-item">—</span>
-      </div>
-    </div>
-
-    <!-- Portfolio Highlights -->
-    <section class="section">
-      <div class="container">
-        <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem;">
-          <div>
-            <h2 style="font-size: 3rem;">Masterpieces in water</h2>
-          </div>
-          <a href="pages/projects.html" class="btn btn-outline">View All Projects →</a>
-        </div>
-
-        <div class="portfolio-grid">
-          <div class="project-card">
-            <div class="project-image" style="background-image: url('https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=1000&auto=format&fit=crop');"></div>
-            <div class="project-overlay">
-              <span style="font-size: 0.8rem; color: var(--color-accent); letter-spacing: 0.1em; text-transform: uppercase;">Beverly Hills, CA</span>
-              <h3 style="font-size: 1.75rem; margin-top: 0.5rem; margin-bottom: 0.5rem;">The Cantilevered Glass Edge</h3>
-              <p style="color: #a0aec0; font-size: 0.95rem;">Suspended transparent acrylic panel overlooking the canyon.</p>
-            </div>
-          </div>
-
-          <div class="project-card">
-            <div class="project-image" style="background-image: url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1000&auto=format&fit=crop');"></div>
-            <div class="project-overlay">
-              <span style="font-size: 0.8rem; color: var(--color-accent); letter-spacing: 0.1em; text-transform: uppercase;">Aspen, Colorado</span>
-              <h3 style="font-size: 1.75rem; margin-top: 0.5rem; margin-bottom: 0.5rem;">Thermal Alpine Sanctuary</h3>
-              <p style="color: #a0aec0; font-size: 0.95rem;">Geo-thermally heated perimeter overflow pool surrounded by snow.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Expertise / Services Section -->
+    <!-- Interactive Solutions / Disciplines Tabs -->
     <section class="section" style="background: rgba(255,255,255,0.015); border-top: 1px solid rgba(255,255,255,0.05);">
       <div class="container">
-        <h2 style="font-size: 3rem; margin-bottom: 3rem;">Uncompromising craftsmanship</h2>
+        <h2 style="font-size: 3rem; margin-bottom: 2rem;">Full-Scope Engineering & Design</h2>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem;">
-          <div class="card">
-            <span style="font-family: var(--font-display); font-size: 2.5rem; color: var(--color-accent); display: block; margin-bottom: 1rem;">01</span>
-            <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">Architectural Blueprinting</h3>
-            <p style="color: #a0aec0; line-height: 1.7;">Rigorous site analysis, 3D sun-path simulation, and fluid dynamics modeling tailored precisely to your property's micro-topography.</p>
+        <div class="tab-list">
+          <button class="tab-btn active" onclick="openTab(event, 'tab-design')">Custom Architectural Pools</button>
+          <button class="tab-btn" onclick="openTab(event, 'tab-engineering')">Silent Hydraulics</button>
+          <button class="tab-btn" onclick="openTab(event, 'tab-automation')">Automated Water Chemistry</button>
+        </div>
+
+        <div id="tab-design" class="tab-content active">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;">
+            <div>
+              <h3 style="font-size: 2rem; margin-bottom: 1rem;">Tailored to Natural Topography</h3>
+              <p style="color: #94a3b8; line-height: 1.7; margin-bottom: 1.5rem;">From cantilevered glass rims overlooking ocean bluffs to subterranean spa grottos, our structural architects push the limits of aquatic engineering.</p>
+              <ul style="color: #cbd5e1; line-height: 2;">
+                <li>✓ 3D Sun-Path & Fluid Simulation</li>
+                <li>✓ Zero-Edge Perimeter Overflows</li>
+                <li>✓ Italian Porcelain & Basalt Tile Finishes</li>
+              </ul>
+            </div>
+            <div style="height: 350px; background: url('https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=1000&auto=format&fit=crop') center/cover; border-radius: 8px;"></div>
           </div>
+        </div>
 
-          <div class="card">
-            <span style="font-family: var(--font-display); font-size: 2.5rem; color: var(--color-accent); display: block; margin-bottom: 1rem;">02</span>
-            <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">Silent Hydraulics</h3>
-            <p style="color: #a0aec0; line-height: 1.7;">State-of-the-art variable speed pumping systems housed in acoustic chambers, ensuring absolute silence while maintaining crystal-clear water.</p>
+        <div id="tab-engineering" class="tab-content">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;">
+            <div>
+              <h3 style="font-size: 2rem; margin-bottom: 1rem;">Whisper-Quiet Performance</h3>
+              <p style="color: #94a3b8; line-height: 1.7; margin-bottom: 1.5rem;">Custom acoustic vaults house our high-efficiency pumps, keeping your outdoor living space serene and undisturbed.</p>
+            </div>
+            <div style="height: 350px; background: url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1000&auto=format&fit=crop') center/cover; border-radius: 8px;"></div>
           </div>
+        </div>
 
-          <div class="card">
-            <span style="font-family: var(--font-display); font-size: 2.5rem; color: var(--color-accent); display: block; margin-bottom: 1rem;">03</span>
-            <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">Exclusive Materiality</h3>
-            <p style="color: #a0aec0; line-height: 1.7;">Hand-selected natural stones, custom-milled Italian porcelain tiles, and bespoke bronze water spouts crafted for longevity and elegance.</p>
+        <div id="tab-automation" class="tab-content">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;">
+            <div>
+              <h3 style="font-size: 2rem; margin-bottom: 1rem;">Smart Estate Integration</h3>
+              <p style="color: #94a3b8; line-height: 1.7; margin-bottom: 1.5rem;">Monitor temperature, water clarity, and lighting effects right from your smartphone or home automation system.</p>
+            </div>
+            <div style="height: 350px; background: url('https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?q=80&w=1000&auto=format&fit=crop') center/cover; border-radius: 8px;"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Consultation CTA -->
-    <section class="section" style="text-align: center; padding: 6rem 0;">
-      <div class="container" style="max-width: 800px;">
-        <h2 style="font-size: 3.5rem; margin-bottom: 1.5rem;">Let's shape water together.</h2>
-        <p style="font-size: 1.15rem; color: #a0aec0; margin-bottom: 2.5rem;">We accept a highly curated number of residential and commercial commissions annually to maintain our uncompromising standard of execution.</p>
-        <a href="pages/contact.html" class="btn btn-primary" style="padding: 1rem 2.5rem; font-size: 1.1rem;">Schedule Private Consultation</a>
+    <!-- Client Messages / Testimonials -->
+    <section class="section">
+      <div class="container">
+        <h2 style="font-size: 3rem; margin-bottom: 3rem;">What Estate Owners Say</h2>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+          <div class="chat-card">
+            <h4 style="font-size: 1.1rem; color: var(--color-accent);">Lord Sterling</h4>
+            <span style="font-size: 0.85rem; color: #64748b;">Estate Owner, Lake Como</span>
+            <div class="chat-bubble">"The glass infinity edge looks like floating water over the lake. Truly magnificent craftsmanship."</div>
+          </div>
+
+          <div class="chat-card">
+            <h4 style="font-size: 1.1rem; color: var(--color-accent);">Elena Vance</h4>
+            <span style="font-size: 0.85rem; color: #64748b;">Architectural Developer, Aspen</span>
+            <div class="chat-bubble">"Delivered on time, perfectly heated even in minus 15 degree winter conditions!"</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" style="background: rgba(255,255,255,0.015); border-top: 1px solid rgba(255,255,255,0.05);">
+      <div class="container" style="max-width: 900px;">
+        <h2 style="font-size: 3rem; margin-bottom: 3rem;">Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>How long does a bespoke pool build take?</span>
+            <span>+</span>
+          </div>
+          <div class="faq-answer">
+            Typical custom estate builds range from 8 to 16 weeks depending on excavation complexity, custom stone imports, and structural glass engineering.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Do you handle international commissions?</span>
+            <span>+</span>
+          </div>
+          <div class="faq-answer">
+            Yes, our design and engineering teams deploy globally to manage luxury residential and commercial installations.
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -248,5 +242,20 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/bundled/lenis.min.js"></script>
   <script src="js/init.js"></script>
+  <script>
+    function openTab(evt, tabName) {
+      document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(tb => tb.classList.remove('active'));
+      document.getElementById(tabName).classList.add('active');
+      evt.currentTarget.classList.add('active');
+    }
+
+    function toggleFaq(el) {
+      const item = el.parentElement;
+      item.classList.toggle('open');
+      const span = el.querySelector('span:last-child');
+      span.innerText = item.classList.contains('open') ? '−' : '+';
+    }
+  </script>
 </body>
 </html>
