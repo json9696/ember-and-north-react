@@ -1,0 +1,43 @@
+.btn {
+  display: inline-block;
+  padding: 0.8rem 2rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border-radius: 4px;
+  transition: var(--transition-smooth);
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.btn-primary {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #b56d2b;
+}
+
+.btn-outline {
+  border-color: var(--color-alabaster);
+  color: var(--color-alabaster);
+  background: transparent;
+}
+
+.btn-outline:hover {
+  background: var(--color-alabaster);
+  color: var(--color-midnight);
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 2rem;
+  transition: var(--transition-smooth);
+}
+
+.card:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-4px);
+}

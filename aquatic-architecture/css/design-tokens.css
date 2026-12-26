@@ -1,0 +1,33 @@
+:root {
+  /* Colors */
+  --color-midnight: #0A192F;
+  --color-alabaster: #F8F9FA;
+  --color-travertine: #D2B48C;
+  --color-bronze: #CD7F32;
+
+  --color-bg: var(--color-midnight);
+  --color-text: var(--color-alabaster);
+  --color-accent: var(--color-bronze);
+  --color-secondary-bg: var(--color-travertine);
+
+  /* Typography */
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* Spacing */
+  --space-unit: 1rem;
+  --space-xs: calc(var(--space-unit) * 0.5);
+  --space-s: var(--space-unit);
+  --space-m: calc(var(--space-unit) * 2);
+  --space-l: calc(var(--space-unit) * 4);
+  --space-xl: calc(var(--space-unit) * 8);
+
+  /* Transitions */
+  --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-smooth: none;
+  }
+}
