@@ -74,6 +74,8 @@
   </style>
 </head>
 <body>
+  <div class="page-transition" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #0A192F; z-index: 9999; pointer-events: none;"></div>
+
   <header class="site-header">
     <div class="container">
       <div class="header-inner">
@@ -168,6 +170,23 @@
       </svg>
       <div style="position: absolute; font-family: var(--font-display); font-size: 1.5rem; color: var(--color-accent);">AA</div>
     </div>
+
+    <!-- Architectural Gallery (Overlapping Parallax) -->
+    <section class="section" style="position: relative; overflow: hidden;">
+      <div class="container">
+        <h2 class="split-text" style="font-size: 3.5rem; margin-bottom: 2rem;">Materiality & Form</h2>
+        <p style="color: rgba(255,255,255,0.7); max-width: 600px; margin-bottom: 4rem;">We sculpt space using elemental materials—basalt, travertine, and low-iron structural glass—engineered to withstand the elements while engaging the senses.</p>
+
+        <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 4rem; align-items: center;">
+          <div style="position: relative; height: 600px;">
+            <img class="parallax-image" src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?q=80&w=1200&auto=format&fit=crop" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+          </div>
+          <div style="position: relative; height: 400px; margin-top: -100px;">
+            <img class="parallax-image" src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=800&auto=format&fit=crop" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);">
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- Consultation CTA -->
     <section class="section" style="background: rgba(205,127,50,0.03); border-top: 1px solid rgba(255,255,255,0.08); text-align: center;">

@@ -1,90 +1,43 @@
-// Register GSAP plugins
-gsap.registerPlugin(ScrollTrigger);
+// Register GSAP plugins (SplitText, Flip, ScrollTrigger are already loaded via CDN)
+gsap.registerPlugin(ScrollTrigger, Flip);
 
-// --- Lenis Smooth Scrolling ---
-const lenis = new Lenis({
-  lerp: 0.1,
-  wheelMultiplier: 1.1,
-  gestureVelocityMultiplier: 1.5,
+// --- Page Transitions (Simple Simulation) ---
+window.addEventListener('load', () => {
+  gsap.to('.page-transition', {
+    autoAlpha: 0,
+    duration: 1,
+    ease: "power2.out"
+  });
 });
 
-function raf(time) {
-  lenis.raf(time);
-  requestAnimationFrame(raf);
-}
-requestAnimationFrame(raf);
-
-// --- Master Animation Sequence ---
+// --- Enhanced Animations ---
 document.addEventListener("DOMContentLoaded", () => {
+  // 1. Text Split & Reveal (Advanced)
+  document.querySelectorAll('.split-text').forEach(el => {
+    // Basic word-based split using GSAP (no external SplitText lib dependency in init.js logic)
+    const text = el.innerText;
+    el.innerHTML = text.split(' ').map(w => `<span class="word-wrapper" style="overflow:hidden; display:inline-block;"><span class="word" style="display:inline-block; transform:translateY(100%); opacity:0;">${w}&nbsp;</span></span>`).join('');
 
-  // 1. Preloader / Hero Entrance
-  const heroTl = gsap.timeline({ defaults: { ease: "power4.out" } });
-
-  heroTl.from('.hero-main h1', {
-    y: 100,
-    opacity: 0,
-    duration: 1.4,
-    skewY: 7,
-    delay: 0.5
-  })
-  .from('.hero-main p, .hero-main .btn', {
-    y: 30,
-    opacity: 0,
-    duration: 1,
-    stagger: 0.2
-  }, "-=1")
-  .from('.stats-bar div', {
-    scaleX: 0,
-    transformOrigin: "left center",
-    duration: 1.2,
-    stagger: 0.1
-  }, "-=0.8")
-  .from('.stat-number, .stat-label', {
-    opacity: 0,
-    y: 20,
-    duration: 0.8,
-    stagger: 0.1
-  }, "-=1");
-
-  // 2. Scroll-Triggered Headings (Reveals like Salo.uk)
-  gsap.utils.toArray('h2').forEach(heading => {
-    gsap.from(heading, {
+    gsap.to(el.querySelectorAll('.word'), {
+      y: 0,
+      opacity: 1,
+      duration: 1,
+      stagger: 0.03,
+      ease: "power4.out",
       scrollTrigger: {
-        trigger: heading,
-        start: "top 90%",
-        toggleActions: "play none none none"
-      },
-      y: 60,
-      opacity: 0,
-      duration: 1.2,
-      ease: "power3.out"
+        trigger: el,
+        start: "top 90%"
+      }
     });
   });
 
-  // 3. Quadrant Card Stagger (Salo.uk style)
-  gsap.from('.quadrant-card', {
-    scrollTrigger: {
-      trigger: '.quadrant-grid',
-      start: "top 80%",
-    },
-    y: 100,
-    opacity: 0,
-    duration: 1.2,
-    stagger: 0.15,
-    ease: "power4.out"
-  });
-
-  // 4. Parallax Project Backgrounds (Ironclad style)
-  gsap.utils.toArray('.system-bg, .project-image').forEach(bg => {
-    gsap.fromTo(bg, {
-      yPercent: -15,
-      scale: 1.1
-    }, {
-      yPercent: 15,
-      scale: 1,
+  // 2. Parallax Overlap Effect
+  gsap.utils.toArray('.parallax-image').forEach(img => {
+    gsap.to(img, {
+      yPercent: 20,
       ease: "none",
       scrollTrigger: {
-        trigger: bg.parentElement,
+        trigger: img,
         start: "top bottom",
         end: "bottom top",
         scrub: true
@@ -92,30 +45,24 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 5. Scroll-driven Rotating Badge
-  gsap.to('.rotating-badge-wrap', {
+  // 3. Staggered Entrance for Cards
+  gsap.from('.card, .quadrant-card', {
     scrollTrigger: {
-      trigger: '.rotating-badge-wrap',
-      start: "top bottom",
-      end: "bottom top",
-      scrub: 1
+      trigger: '.quadrant-grid, .services-grid',
+      start: "top 80%"
     },
-    rotation: 360,
-    ease: "none"
+    opacity: 0,
+    y: 60,
+    stagger: 0.15,
+    duration: 1,
+    ease: "power3.out"
   });
 
-  // 6. Sticky Header Logic
-  ScrollTrigger.create({
-    start: 'top -80',
-    onUpdate: (self) => {
-      if (self.direction === 1) {
-        document.querySelector('.site-header').classList.add('scrolled');
-      } else {
-        if (window.scrollY < 80) {
-          document.querySelector('.site-header').classList.remove('scrolled');
-        }
-      }
-    }
-  });
-
+  // 4. Smooth Scrolling (Lenis)
+  const lenis = new Lenis({ lerp: 0.08, smoothWheel: true });
+  function raf(time) {
+    lenis.raf(time);
+    requestAnimationFrame(raf);
+  }
+  requestAnimationFrame(raf);
 });
