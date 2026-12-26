@@ -1,20 +1,10 @@
-// Register GSAP plugins (SplitText, Flip, ScrollTrigger are already loaded via CDN)
+// Register GSAP plugins
 gsap.registerPlugin(ScrollTrigger, Flip);
-
-// --- Page Transitions (Simple Simulation) ---
-window.addEventListener('load', () => {
-  gsap.to('.page-transition', {
-    autoAlpha: 0,
-    duration: 1,
-    ease: "power2.out"
-  });
-});
 
 // --- Enhanced Animations ---
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Text Split & Reveal (Advanced)
+  // 1. Text Split & Reveal
   document.querySelectorAll('.split-text').forEach(el => {
-    // Basic word-based split using GSAP (no external SplitText lib dependency in init.js logic)
     const text = el.innerText;
     el.innerHTML = text.split(' ').map(w => `<span class="word-wrapper" style="overflow:hidden; display:inline-block;"><span class="word" style="display:inline-block; transform:translateY(100%); opacity:0;">${w}&nbsp;</span></span>`).join('');
 
