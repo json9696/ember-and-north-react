@@ -1,4 +1,7 @@
-// Initialize Lenis smooth scrolling
+// Register all GSAP plugins
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin, Flip);
+
+// Initialize Lenis Smooth Scrolling
 const lenis = new Lenis({
   lerp: 0.1,
   wheelMultiplier: 1.1,
@@ -11,97 +14,115 @@ function raf(time) {
 }
 requestAnimationFrame(raf);
 
-// Register GSAP ScrollTrigger
-gsap.registerPlugin(ScrollTrigger);
-
-// --- Interactive Water Ripple Canvas Effect (Active Theory / Resn inspired) ---
-const heroSection = document.querySelector('.hero');
-if (heroSection) {
-  const canvas = document.createElement('canvas');
-  canvas.style.position = 'absolute';
-  canvas.style.top = '0';
-  canvas.style.left = '0';
-  canvas.style.width = '100%';
-  canvas.style.height = '100%';
-  canvas.style.pointerEvents = 'none';
-  canvas.style.zIndex = '1';
-  canvas.style.opacity = '0.4';
-  heroSection.style.position = 'relative';
-  heroSection.style.overflow = 'hidden';
-  heroSection.insertBefore(canvas, heroSection.firstChild);
-
-  const ctx = canvas.getContext('2d');
-  let width = canvas.width = heroSection.offsetWidth;
-  let height = canvas.height = heroSection.offsetHeight;
-
-  window.addEventListener('resize', () => {
-    width = canvas.width = heroSection.offsetWidth;
-    height = canvas.height = heroSection.offsetHeight;
-  });
-
-  const ripples = [];
-
-  window.addEventListener('mousemove', (e) => {
-    const rect = canvas.getBoundingClientRect();
-    if (e.clientY >= rect.top && e.clientY <= rect.bottom) {
-      ripples.push({
-        x: e.clientX - rect.left,
-        y: e.clientY - rect.top,
-        radius: 5,
-        maxRadius: 80,
-        opacity: 0.8
-      });
-    }
-  });
-
-  function animateRipples() {
-    ctx.clearRect(0, 0, width, height);
-    for (let i = ripples.length - 1; i >= 0; i--) {
-      const r = ripples[i];
-      ctx.beginPath();
-      ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(205, 127, 50, ${r.opacity})`;
-      ctx.lineWidth = 2;
-      ctx.stroke();
-
-      r.radius += 2;
-      r.opacity -= 0.02;
-
-      if (r.opacity <= 0 || r.radius >= r.maxRadius) {
-        ripples.splice(i, 1);
-      }
-    }
-    requestAnimationFrame(animateRipples);
-  }
-  animateRipples();
-}
-
-// --- GSAP Scroll Animations Across All Pages ---
-gsap.utils.toArray('h1, h2').forEach(heading => {
-  gsap.from(heading, {
-    opacity: 0,
-    y: 40,
-    duration: 1,
-    ease: "power3.out",
-    scrollTrigger: {
-      trigger: heading,
-      start: "top 85%",
-      toggleActions: "play none none none"
-    }
-  });
+// Sync Lenis with ScrollTrigger
+lenis.on('scroll', ScrollTrigger.update);
+gsap.ticker.add((time) => {
+  lenis.raf(time * 1000);
 });
+gsap.ticker.lagSmoothing(0);
 
-gsap.utils.toArray('.card, .project-card, .chat-card').forEach((card, i) => {
-  gsap.from(card, {
-    opacity: 0,
-    y: 50,
-    duration: 0.9,
-    delay: (i % 3) * 0.15,
-    ease: "power3.out",
-    scrollTrigger: {
-      trigger: card,
-      start: "top 90%",
-      toggleActions: "play none none none"
-    }
+// --- Master Animation Suite ---
+document.addEventListener("DOMContentLoaded", () => {
+  // 1. SplitText / Word Reveal for Headings
+  const headings = document.querySelectorAll('h1, h2');
+  headings.forEach(heading => {
+    if (heading.dataset.animated) return;
+    heading.dataset.animated = "true";
+
+    const text = heading.innerText;
+    const words = text.split(' ');
+    heading.innerHTML = words.map(w => `<span style="display:inline-block; overflow:hidden; vertical-align:top;"><span class="word-inner" style="display:inline-block; transform:translateY(100%); opacity:0;">${w}&nbsp;</span></span>`).join('');
+
+    gsap.to(heading.querySelectorAll('.word-inner'), {
+      y: '0%',
+      opacity: 1,
+      duration: 1.2,
+      stagger: 0.04,
+      ease: "power4.out",
+      scrollTrigger: {
+        trigger: heading,
+        start: "top 85%",
+        toggleActions: "play none none none"
+      }
+    });
   });
+
+  // 2. Parallax and Scale Effect for Images / Media
+  gsap.utils.toArray('.project-image, .hero-media, .card').forEach(el => {
+    gsap.fromTo(el, {
+      y: 40,
+      opacity: 0,
+      scale: 0.95
+    }, {
+      y: 0,
+      opacity: 1,
+      scale: 1,
+      duration: 1.4,
+      ease: "power3.out",
+      scrollTrigger: {
+        trigger: el,
+        start: "top 88%",
+        toggleActions: "play none none none"
+      }
+    });
+  });
+
+  // 3. Interactive Portfolio Filtering using GSAP Flip (if on projects page)
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const projectGrid = document.querySelector('.portfolio-grid');
+
+  if (filterBtns.length > 0 && projectGrid) {
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+        const cards = projectGrid.querySelectorAll('.project-card');
+
+        // Capture state
+        const state = Flip.getState(cards);
+
+        cards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+
+        // Play flip animation
+        Flip.from(state, {
+          duration: 0.8,
+          ease: "power3.inOut",
+          absolute: true,
+          stagger: 0.05,
+          onEnter: elements => gsap.fromTo(elements, {opacity: 0, scale: 0.8}, {opacity: 1, scale: 1, duration: 0.5}),
+          onLeave: elements => gsap.to(elements, {opacity: 0, scale: 0.8, duration: 0.5})
+        });
+      });
+    });
+  }
+
+  // 4. Interactive Before / After Slider
+  const slider = document.querySelector('.ba-slider');
+  if (slider) {
+    const handle = slider.querySelector('.ba-handle');
+    const beforeImg = slider.querySelector('.ba-before');
+    let isDown = false;
+
+    window.addEventListener('mouseup', () => isDown = false);
+    slider.addEventListener('mousedown', () => isDown = true);
+    slider.addEventListener('mousemove', (e) => {
+      if (!isDown) return;
+      const rect = slider.getBoundingClientRect();
+      let x = e.clientX - rect.left;
+      if (x < 0) x = 0;
+      if (x > rect.width) x = rect.width;
+      const percent = (x / rect.width) * 100;
+      beforeImg.style.width = `${percent}%`;
+      handle.style.left = `${percent}%`;
+    });
+  }
 });

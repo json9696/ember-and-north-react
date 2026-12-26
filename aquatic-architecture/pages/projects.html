@@ -8,7 +8,62 @@
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/layout.css">
   <link rel="stylesheet" href="../css/components.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    .filter-bar {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 3rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #94a3b8;
+      padding: 0.8rem 1.8rem;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--color-accent);
+      color: #fff;
+      border-color: var(--color-accent);
+    }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+      gap: 3rem;
+    }
+    .project-card {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0d1e36;
+      border: 1px solid rgba(255,255,255,0.08);
+      height: 550px;
+    }
+    .project-image {
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.8s ease;
+    }
+    .project-card:hover .project-image {
+      transform: scale(1.05);
+    }
+    .project-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 2.5rem;
+      background: linear-gradient(to top, rgba(10,25,47,0.95) 0%, rgba(10,25,47,0.5) 60%, transparent 100%);
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -20,7 +75,7 @@
             <li><a href="../index.html" class="nav-link">Home</a></li>
             <li><a href="about.html" class="nav-link">About</a></li>
             <li><a href="services.html" class="nav-link">Services</a></li>
-            <li><a href="projects.html" class="nav-link">Portfolio</a></li>
+            <li><a href="projects.html" class="nav-link" style="color: var(--color-accent);">Portfolio</a></li>
             <li><a href="contact.html" class="nav-link">Contact</a></li>
           </ul>
         </nav>
@@ -28,37 +83,55 @@
     </div>
   </header>
 
-  <main style="padding-top: 100px;">
+  <main style="padding-top: 120px;">
     <section class="section">
       <div class="container">
-        <h1>Selected Works</h1>
-        <p style="color: #94a3b8; margin-top: 1rem; max-width: 700px;">A curation of residential commissions that redefine the interface between structural engineering and aquatic leisure.</p>
+        <h1>Selected Architectural Works</h1>
+        <p style="color: #94a3b8; margin-top: 1rem; max-width: 700px; font-size: 1.15rem;">An curated portfolio of private residential aquatic installations engineered across the world's most demanding terrains.</p>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(500px, 1fr)); gap: 4rem; margin-top: 4rem;">
-          <div class="project-card" style="height: 600px;">
-            <div class="project-image" style="background-image: url('https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=1200&auto=format&fit=crop');"></div>
-            <div class="project-overlay">
-              <span style="font-size: 0.8rem; color: var(--color-accent); letter-spacing: 0.1em; text-transform: uppercase;">Beverly Hills, CA</span>
-              <h2 style="font-size: 2.2rem; margin-top: 0.5rem; margin-bottom: 0.5rem;">The Cantilevered Glass Edge</h2>
-              <p style="color: #cbd5e1; font-size: 1rem; line-height: 1.6;">Suspended transparent acrylic panel overlooking the canyon. Engineered for maximum structural transparency and visual immersion.</p>
-            </div>
-          </div>
+        <!-- Category Filters -->
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all">All Commissions</button>
+          <button class="filter-btn" data-filter="infinity">Infinity Edge</button>
+          <button class="filter-btn" data-filter="glass">Glass Cantilever</button>
+          <button class="filter-btn" data-filter="alpine">Alpine Thermal</button>
+        </div>
 
-          <div class="project-card" style="height: 600px;">
-            <div class="project-image" style="background-image: url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1200&auto=format&fit=crop');"></div>
-            <div class="project-overlay">
-              <span style="font-size: 0.8rem; color: var(--color-accent); letter-spacing: 0.1em; text-transform: uppercase;">Aspen, Colorado</span>
-              <h2 style="font-size: 2.2rem; margin-top: 0.5rem; margin-bottom: 0.5rem;">Thermal Alpine Sanctuary</h2>
-              <p style="color: #cbd5e1; font-size: 1rem; line-height: 1.6;">Geo-thermally heated perimeter overflow pool surrounded by snow. Features advanced filtration to combat glacial runoff sediment.</p>
-            </div>
-          </div>
-
-          <div class="project-card" style="height: 600px;">
+        <!-- Portfolio Grid -->
+        <div class="portfolio-grid">
+          <div class="project-card" data-category="infinity">
             <div class="project-image" style="background-image: url('https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?q=80&w=1200&auto=format&fit=crop');"></div>
             <div class="project-overlay">
-              <span style="font-size: 0.8rem; color: var(--color-accent); letter-spacing: 0.1em; text-transform: uppercase;">Lake Como, Italy</span>
-              <h2 style="font-size: 2.2rem; margin-top: 0.5rem; margin-bottom: 0.5rem;">The Obsidian Infinity</h2>
-              <p style="color: #cbd5e1; font-size: 1rem; line-height: 1.6;">Zero-edge basalt installation that creates a seamless horizon line with the surrounding alpine lake.</p>
+              <span style="font-size: 0.8rem; color: var(--color-accent); letter-spacing: 0.15em; text-transform: uppercase;">Lake Como, Italy</span>
+              <h2 style="font-size: 2rem; margin-top: 0.5rem; margin-bottom: 0.5rem;">The Obsidian Infinity</h2>
+              <p style="color: #e2e8f0; font-size: 0.95rem; line-height: 1.6;">Zero-edge perimeter overflow with custom black basalt tiles creating a mirror horizon over the alpine lake.</p>
+            </div>
+          </div>
+
+          <div class="project-card" data-category="glass">
+            <div class="project-image" style="background-image: url('https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=1200&auto=format&fit=crop');"></div>
+            <div class="project-overlay">
+              <span style="font-size: 0.8rem; color: var(--color-accent); letter-spacing: 0.15em; text-transform: uppercase;">Beverly Hills, CA</span>
+              <h2 style="font-size: 2rem; margin-top: 0.5rem; margin-bottom: 0.5rem;">The Cantilevered Glass Edge</h2>
+              <p style="color: #e2e8f0; font-size: 0.95rem; line-height: 1.6;">Suspended 12-inch acrylic structural window projecting out over the canyon ridge.</p>
+            </div>
+          </div>
+
+          <div class="project-card" data-category="alpine">
+            <div class="project-image" style="background-image: url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1200&auto=format&fit=crop');"></div>
+            <div class="project-overlay">
+              <span style="font-size: 0.8rem; color: var(--color-accent); letter-spacing: 0.15em; text-transform: uppercase;">Aspen, Colorado</span>
+              <h2 style="font-size: 2rem; margin-top: 0.5rem; margin-bottom: 0.5rem;">Thermal Alpine Sanctuary</h2>
+              <p style="color: #e2e8f0; font-size: 0.95rem; line-height: 1.6;">Geothermally heated natural stone pool designed to operate in sub-zero winter temperatures.</p>
+            </div>
+          </div>
+
+          <div class="project-card" data-category="infinity">
+            <div class="project-image" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop');"></div>
+            <div class="project-overlay">
+              <span style="font-size: 0.8rem; color: var(--color-accent); letter-spacing: 0.15em; text-transform: uppercase;">Kyoto, Japan</span>
+              <h2 style="font-size: 2rem; margin-top: 0.5rem; margin-bottom: 0.5rem;">Bamboo Forest Grotto</h2>
+              <p style="color: #e2e8f0; font-size: 0.95rem; line-height: 1.6;">Subterranean natural thermal spa seamlessly integrated into private ancient bamboo gardens.</p>
             </div>
           </div>
         </div>
@@ -74,6 +147,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/bundled/lenis.min.js"></script>
   <script src="../js/init.js"></script>
 </body>
