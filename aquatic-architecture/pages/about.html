@@ -29,10 +29,41 @@
   </header>
 
   <main style="padding-top: 100px;">
+    <!-- Philosophy -->
     <section class="section">
       <div class="container">
-        <h1>The Philosophy of Water</h1>
-        <p style="margin-top: 1.5rem; max-width: 600px; color: var(--color-travertine);">We approach pool design as an extension of landscape architecture. Every project is uniquely tailored to the natural topography, architectural language, and lifestyle of the client.</p>
+        <h1 style="font-size: 3.5rem; line-height: 1.1;">The Philosophy of Water</h1>
+        <p style="margin-top: 1.5rem; max-width: 600px; color: var(--color-travertine); font-size: 1.25rem;">We approach pool design as an extension of landscape architecture. Every project is uniquely tailored to the natural topography, architectural language, and lifestyle of the client.</p>
+
+        <div style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem; margin-top: 4rem; align-items: center;">
+          <div style="height: 500px; background: url('https://images.unsplash.com/photo-1590059530462-1262d057a627?q=80&w=1000&auto=format&fit=crop') center/cover; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1);"></div>
+          <div>
+            <h2 style="font-size: 2.2rem; margin-bottom: 1.5rem;">Uncompromising Craft</h2>
+            <p style="color: #94a3b8; line-height: 1.8; margin-bottom: 1.5rem;">Founded in 2012, Aquatic Architecture was born from a desire to bridge the gap between heavy civil engineering and high-end residential design. We don't just build pools; we engineer aquatic sanctuaries that last generations.</p>
+            <p style="color: #94a3b8; line-height: 1.8;">Our team consists of structural engineers, landscape architects, and master stone masons who specialize in the unique challenges of complex aquatic installations.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Excellence Section -->
+    <section class="section" style="background: rgba(255,255,255,0.015);">
+      <div class="container">
+        <h2 style="font-size: 2.8rem; text-align: center; margin-bottom: 4rem;">The Pillars of Excellence</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem;">
+          <div class="card">
+            <h3 style="font-size: 1.4rem; color: var(--color-accent); margin-bottom: 1rem;">Precision</h3>
+            <p style="color: #8892b0;">Every tile is hand-laid with laser-guided precision, ensuring perfectly level perimeter overflows and seamless grout lines.</p>
+          </div>
+          <div class="card">
+            <h3 style="font-size: 1.4rem; color: var(--color-accent); margin-bottom: 1rem;">Innovation</h3>
+            <p style="color: #8892b0;">We utilize custom-built PLC systems to manage water chemistry and thermal regulation with industrial-grade reliability.</p>
+          </div>
+          <div class="card">
+            <h3 style="font-size: 1.4rem; color: var(--color-accent); margin-bottom: 1rem;">Sustainability</h3>
+            <p style="color: #8892b0;">Advanced variable-speed filtration and geo-thermal heat exchange systems reduce energy consumption by up to 65%.</p>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -42,5 +73,10 @@
       <p>&copy; 2026 Aquatic Architecture. All rights reserved.</p>
     </div>
   </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/bundled/lenis.min.js"></script>
+  <script src="../js/init.js"></script>
 </body>
 </html>

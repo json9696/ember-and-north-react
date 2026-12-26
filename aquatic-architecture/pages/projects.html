@@ -32,18 +32,34 @@
     <section class="section">
       <div class="container">
         <h1>Selected Works</h1>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem;">
-          <div class="card">
-            <h2>The Obsidian Pool</h2>
-            <p style="margin-top: 0.5rem; color: #aaa;">Modernist infinity-edge installation with black basalt tiles.</p>
+        <p style="color: #94a3b8; margin-top: 1rem; max-width: 700px;">A curation of residential commissions that redefine the interface between structural engineering and aquatic leisure.</p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(500px, 1fr)); gap: 4rem; margin-top: 4rem;">
+          <div class="project-card" style="height: 600px;">
+            <div class="project-image" style="background-image: url('https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=1200&auto=format&fit=crop');"></div>
+            <div class="project-overlay">
+              <span style="font-size: 0.8rem; color: var(--color-accent); letter-spacing: 0.1em; text-transform: uppercase;">Beverly Hills, CA</span>
+              <h2 style="font-size: 2.2rem; margin-top: 0.5rem; margin-bottom: 0.5rem;">The Cantilevered Glass Edge</h2>
+              <p style="color: #cbd5e1; font-size: 1rem; line-height: 1.6;">Suspended transparent acrylic panel overlooking the canyon. Engineered for maximum structural transparency and visual immersion.</p>
+            </div>
           </div>
-          <div class="card">
-            <h2>Travertine Oasis</h2>
-            <p style="margin-top: 0.5rem; color: #aaa;">Natural limestone terrace featuring perimeter overflow and integrated spa.</p>
+
+          <div class="project-card" style="height: 600px;">
+            <div class="project-image" style="background-image: url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1200&auto=format&fit=crop');"></div>
+            <div class="project-overlay">
+              <span style="font-size: 0.8rem; color: var(--color-accent); letter-spacing: 0.1em; text-transform: uppercase;">Aspen, Colorado</span>
+              <h2 style="font-size: 2.2rem; margin-top: 0.5rem; margin-bottom: 0.5rem;">Thermal Alpine Sanctuary</h2>
+              <p style="color: #cbd5e1; font-size: 1rem; line-height: 1.6;">Geo-thermally heated perimeter overflow pool surrounded by snow. Features advanced filtration to combat glacial runoff sediment.</p>
+            </div>
           </div>
-          <div class="card">
-            <h2>Canyon Perch</h2>
-            <p style="margin-top: 0.5rem; color: #aaa;">Cantilevered glass-edge pool suspended over coastal terrain.</p>
+
+          <div class="project-card" style="height: 600px;">
+            <div class="project-image" style="background-image: url('https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?q=80&w=1200&auto=format&fit=crop');"></div>
+            <div class="project-overlay">
+              <span style="font-size: 0.8rem; color: var(--color-accent); letter-spacing: 0.1em; text-transform: uppercase;">Lake Como, Italy</span>
+              <h2 style="font-size: 2.2rem; margin-top: 0.5rem; margin-bottom: 0.5rem;">The Obsidian Infinity</h2>
+              <p style="color: #cbd5e1; font-size: 1rem; line-height: 1.6;">Zero-edge basalt installation that creates a seamless horizon line with the surrounding alpine lake.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -55,5 +71,10 @@
       <p>&copy; 2026 Aquatic Architecture. All rights reserved.</p>
     </div>
   </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/bundled/lenis.min.js"></script>
+  <script src="../js/init.js"></script>
 </body>
 </html>
